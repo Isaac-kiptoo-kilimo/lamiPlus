@@ -43,14 +43,27 @@ function readStats(filePath) {
 }
 
 function buildSummary({ suiteName, tests, passes, failures, passPct, failPct, hasFailures, testStepOutcome }) {
-  const statusLine = hasFailures
-    ? "::error::⚠️ Some tests failed. Review the failures below."
-    : "::notice::✓ All tests passed successfully!";
+  // Distinguish between test failures and actual errors
+  const testStepFailed = testStepOutcome === "failure";
+  
+  let statusLine;
+  let badge;
+  
+  if (testStepFailed) {
+    // Test failures show warning color
+    statusLine = "::warning::⚠️ Some tests failed. Review the failures below.";
+    badge = "\n\n⚠️ **WARNING**: One or more tests failed.";
+  } else if (hasFailures && tests > 0) {
+    // Test failures show warning color
+    statusLine = "::warning::⚠️ Some tests failed. Review the failures below.";
+    badge = "\n\n⚠️ **WARNING**: One or more tests failed.";
+  } else {
+    // Success shows green (no annotation for default green, or use notice)
+    statusLine = "✓ All tests passed successfully!";
+    badge = "\n\n✓ **SUCCESS**: All tests passed.";
+  }
 
   const title = `### ${suiteName} Test Summary`;
-  const badge = hasFailures
-    ? "\n\n⚠️ **WARNING**: One or more tests failed."
-    : "\n\n✓ **SUCCESS**: All tests passed.";
 
   const table = [
     "",
@@ -63,7 +76,7 @@ function buildSummary({ suiteName, tests, passes, failures, passPct, failPct, ha
     `- Cypress step outcome: ${testStepOutcome}`,
   ].join("\n");
 
-  return `${statusLine}\n${title}${badge}${table}\n`;
+  return `${statusLine}${badge}${table}\n`;
 }
 
 function appendStepSummary(markdown) {
