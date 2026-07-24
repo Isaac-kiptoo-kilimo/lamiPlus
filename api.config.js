@@ -42,7 +42,7 @@ export default defineConfig({
 
       const targetEnv = resolveTargetEnv(config);
       if (!ENV_URLS[targetEnv]) {
-        throw new Error(`Missing base URL for '${targetEnv}'. Set ${targetEnv.toUpperCase()}_BASE_URL in your environment.`);
+        throw new Error(`Missing base URL for '${targetEnv}'. Set ${targetEnv.toUpperCase()}_BASE_URL in your environment or GitHub Actions variable.`);
       }
 
       config.baseUrl = ENV_URLS[targetEnv];
