@@ -1,0 +1,61 @@
+name: API Tests
+
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: "Target environment: dev, qa, or prod"
+        required: true
+        default: qa
+        type: choice
+        options:
+          - dev
+          - qa
+          - prod
+  schedule:
+    # 03:00 UTC = 06:00 EAT (Africa/Nairobi, UTC+3, no DST)
+    - cron: '0 3 * * *'
+
+env:
+  CI: true
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    env:
+      EMAIL: ${{ secrets.EMAIL }}
+      PASSWORD: ${{ secrets.PASSWORD }}
+      TARGET_ENV: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.target_env || 'qa' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18.18.2
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run API Tests
+        id: run_api_tests
+        continue-on-error: true
+        run: npm run cy:api:${{ env.TARGET_ENV }}
+
+      - name: Generate API Report
+        if: always()
+        run: npm run report:api
+
+      - name: API Test Summary
+        if: always()
+        run: node scripts/ci-test-summary.js cypress/reports/api "API" "${{ steps.run_api_tests.outcome }}"
+
+      - name: Upload API Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-report
+          path: cypress/reports/api/final
