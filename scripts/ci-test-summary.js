@@ -44,13 +44,13 @@ function readStats(filePath) {
 
 function buildSummary({ suiteName, tests, passes, failures, passPct, failPct, hasFailures, testStepOutcome }) {
   const statusLine = hasFailures
-    ? "::warning::Some tests failed. Workflow is marked with a warning summary instead of a hard failure."
-    : "All tests passed.";
+    ? "::error::⚠️ Some tests failed. Review the failures below."
+    : "::notice::✓ All tests passed successfully!";
 
   const title = `### ${suiteName} Test Summary`;
   const badge = hasFailures
-    ? "\n\nWARNING: One or more tests failed."
-    : "\n\nSUCCESS: All tests passed.";
+    ? "\n\n⚠️ **WARNING**: One or more tests failed."
+    : "\n\n✓ **SUCCESS**: All tests passed.";
 
   const table = [
     "",
