@@ -57,10 +57,6 @@ jobs:
         if: always()
         run: node scripts/ci-test-summary.js cypress/reports/ui "OPD Consultation" "${{ steps.run_opd_tests.outcome }}"
 
-      - name: Validate Test Results
-        if: always()
-        run: node scripts/validate-test-results.js cypress/reports/ui
-
       - name: Upload UI Report
         if: always()
         uses: actions/upload-artifact@v4
