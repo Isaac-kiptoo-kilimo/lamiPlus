@@ -42,21 +42,25 @@ function readStats(filePath) {
   }
 }
 
-function buildSummary({ suiteName, tests, passes, failures, passPct, failPct, testStepOutcome }) {
-  // Show success check only when pass rate is 100%
-  const is100Percent = parseFloat(passPct) === 100.00;
+function buildSummary({ suiteName, tests, passes, failures, passPct, failPct, hasFailures, testStepOutcome }) {
+  // Distinguish between test failures and actual errors
+  const testStepFailed = testStepOutcome === "failure";
   
   let statusLine;
   let badge;
   
-  if (is100Percent) {
-    // Success - show green check only when 100% pass rate
+  if (testStepFailed) {
+    // Test failures show warning color
+    statusLine = "⚠️ !Some tests failed and need review.";
+    badge = "\n\n⚠️ **TEST FAILED**: One or more tests failed.";
+  } else if (hasFailures && tests > 0) {
+    // Test failures show warning color
+    statusLine = "⚠️ !Some tests failed and need review.";
+    badge = "\n\n⚠️ **TEST FAILED**: One or more tests failed.";
+  } else {
+    // Success shows green (no annotation for default green, or use notice)
     statusLine = "✓ All tests passed successfully!";
     badge = "\n\n✓ **SUCCESS**: All tests passed.";
-  } else {
-    // Any failure or less than 100% - show warning
-   statusLine = "⚠️ !Some tests failed and need review.";
-    badge = "\n\n⚠️ **TEST FAILED**: One or more tests failed.";
   }
 
   const title = `### ${suiteName} Test Summary`;
@@ -126,6 +130,7 @@ function main() {
 
   const passPct = pct(passes, tests);
   const failPct = pct(failures, tests);
+  const hasFailures = failures > 0 || testStepFailed;
 
   const summary = buildSummary({
     suiteName,
@@ -134,6 +139,7 @@ function main() {
     failures,
     passPct,
     failPct,
+    hasFailures,
     testStepOutcome,
   });
 

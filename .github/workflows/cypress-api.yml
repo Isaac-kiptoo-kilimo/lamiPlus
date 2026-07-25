@@ -45,7 +45,6 @@ jobs:
 
       - name: Run API Tests
         id: run_api_tests
-        continue-on-error: true
         run: npm run cy:api:${{ env.TARGET_ENV }}
 
       - name: Generate API Report
@@ -55,6 +54,10 @@ jobs:
       - name: API Test Summary
         if: always()
         run: node scripts/ci-test-summary.js cypress/reports/api "API" "${{ steps.run_api_tests.outcome }}"
+
+      - name: Validate Test Results
+        if: always()
+        run: node scripts/validate-test-results.js cypress/reports/api
 
       - name: Upload API Report
         if: always()

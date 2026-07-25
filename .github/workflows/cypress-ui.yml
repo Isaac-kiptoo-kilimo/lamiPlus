@@ -46,7 +46,6 @@ jobs:
 
       - name: Run UI Tests
         id: run_ui_tests
-        continue-on-error: true
         run: npm run cy:ui:${{ env.TARGET_ENV }}
 
       - name: Generate UI Report
@@ -56,6 +55,10 @@ jobs:
       - name: UI Test Summary
         if: always()
         run: node scripts/ci-test-summary.js cypress/reports/ui "UI" "${{ steps.run_ui_tests.outcome }}"
+
+      - name: Validate Test Results
+        if: always()
+        run: node scripts/validate-test-results.js cypress/reports/ui
 
       - name: Upload UI Report
         if: always()

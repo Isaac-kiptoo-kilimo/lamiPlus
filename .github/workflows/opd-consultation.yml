@@ -47,7 +47,6 @@ jobs:
 
       - name: Run OPD Consultation Fill Form test
         id: run_opd_tests
-        continue-on-error: true
         run: npm run cy:ui:opd-consultation:${{ env.TARGET_ENV }}
 
       - name: Generate UI Report
@@ -57,6 +56,10 @@ jobs:
       - name: OPD Test Summary
         if: always()
         run: node scripts/ci-test-summary.js cypress/reports/ui "OPD Consultation" "${{ steps.run_opd_tests.outcome }}"
+
+      - name: Validate Test Results
+        if: always()
+        run: node scripts/validate-test-results.js cypress/reports/ui
 
       - name: Upload UI Report
         if: always()
