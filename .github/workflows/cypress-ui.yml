@@ -50,7 +50,7 @@ jobs:
 
       - name: Generate UI Report
         if: always()
-        run: npm run report:ui
+        run: npm run report:ui:full
 
       - name: UI Test Summary
         if: always()

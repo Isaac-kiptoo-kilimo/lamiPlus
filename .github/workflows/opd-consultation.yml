@@ -51,15 +51,15 @@ jobs:
 
       - name: Generate UI Report
         if: always()
-        run: npm run report:ui
+        run: npm run report:opd-consultation:full
 
       - name: OPD Test Summary
         if: always()
-        run: node scripts/ci-test-summary.js cypress/reports/ui "OPD Consultation" "${{ steps.run_opd_tests.outcome }}"
+        run: node scripts/ci-test-summary.js cypress/reports/opd-consultation "OPD Consultation" "${{ steps.run_opd_tests.outcome }}"
 
       - name: Upload UI Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: opd-consultation-report
-          path: cypress/reports/ui/final
+          path: cypress/reports/opd-consultation/final

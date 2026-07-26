@@ -10,13 +10,11 @@ import {
   selectReactSelectOption,
   selectDropdownOption,
 } from '../../../support/pages/opd-consultation.page'
-
+const ENV = Cypress.env('env') ? ` [${Cypress.env('env').toUpperCase()}]` : ''
 const EMAIL = Cypress.env('EMAIL')
 const PASSWORD = Cypress.env('PASSWORD')
 
-/**
- * Login helper
- */
+
 const loginToApp = () => {
   cy.visit('/login')
   cy.get('input[type="email"]').type(EMAIL, { delay: 120 })
@@ -39,7 +37,7 @@ describe('OPD Consultation - Fill Consultation Form', () => {
     loginToApp()
   })
 
-  it.only('should open consultation page, find a patient, use Action menu, fill consultation form, and save', () => {
+  it.only(`should open consultation page, find a patient, use Action menu, fill consultation form, and save ${ENV} Environment`, () => {
     loginToApp()
 
     const today = new Date();

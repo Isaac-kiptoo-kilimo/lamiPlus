@@ -49,7 +49,7 @@ jobs:
 
       - name: Generate API Report
         if: always()
-        run: npm run report:api
+        run: npm run report:api:full
 
       - name: API Test Summary
         if: always()
