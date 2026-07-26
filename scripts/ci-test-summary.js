@@ -50,16 +50,16 @@ function buildSummary({ suiteName, tests, passes, failures, passPct, failPct, ha
   let reviewNote;
   
   if (testStepFailed) {
-    statusLine = "⚠️ !Some tests failed and need review.";
-    badge = "\n\n⚠️ **TEST FAILED**: One or more tests failed.";
-    reviewNote = "\n\n📋 **Review Details**: Download the full test report from the Artifacts section to see detailed failure information.";
+    statusLine = "\n\n⚠️ **TEST FAILED**: One or more tests failed.";
+    badge = "⚠️ !Some tests failed and need review.";
+    reviewNote = "\n\n📋 **Review Details By Clicking Report To Download**: Download the full test report from the Artifacts section to see detailed failure information.";
   } else if (hasFailures && tests > 0) {
-    statusLine = "⚠️ !Some tests failed and need review.";
-    badge = "\n\n⚠️ **TEST FAILED**: One or more tests failed.";
-    reviewNote = "\n\n📋 **Review Details**: Download the full test report from the Artifacts section to see detailed failure information.";
+    statusLine = "\n\n⚠️ **TEST FAILED**: One or more tests failed.";
+    badge = "⚠️ !Some tests failed and need review.";
+    reviewNote = "\n\n📋 **Review Details By Clicking Report To Download**: Download the full test report from the Artifacts section to see detailed failure information.";
   } else {
-    statusLine = "✓ All tests passed successfully!";
-    badge = "\n\n✓ **SUCCESS**: All tests passed.";
+    statusLine = "\n\n✓ **SUCCESS**: All tests passed.";
+    badge = "✓ All tests passed successfully!";
     reviewNote = "";
   }
 
